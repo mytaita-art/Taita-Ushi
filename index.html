@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка репетитора</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+        }
+
+        .parrot-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .info-item:hover {
+            background: #e9ecef;
+            transform: translateX(3px);
+        }
+
+        a.info-item {
+            cursor: pointer;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .value {
+            font-size: 15px;
+            color: #212529;
+            font-weight: 500;
+        }
+
+        .subjects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .subject-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .features {
+            background: #ede9fe;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #5b21b6;
+        }
+
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-item::before {
+            content: "✓";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .footer {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: #6c757d;
+            line-height: 1.5;
+        }
+
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .examples-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .example-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .example-item:hover {
+            background: #e9ecef;
+            transform: translateX(3px);
+        }
+
+        .example-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .example-content {
+            flex: 1;
+        }
+
+        .example-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 3px;
+        }
+
+        .example-desc {
+            font-size: 12px;
+            color: #6c757d;
+            line-height: 1.4;
+        }
+
+        .link-icon {
+            color: #667eea;
+            font-size: 18px;
+            margin-left: 8px;
+        }
+
+        .pricing {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .pricing-label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .pricing-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #6d28d9;
+        }
+
+        .faq-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px dashed #e9ecef;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #212529;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-toggle {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            color: #667eea;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 15px;
+            color: #6c757d;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 15px 15px 15px;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .booking-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .booking-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #5b21b6;
+            margin-bottom: 15px;
+        }
+
+        .booking-checkbox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-input {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            color: #5b21b6;
+            cursor: pointer;
+        }
+
+        .booking-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .booking-button.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .booking-button.active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="avatar">
+                <svg class="parrot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Green Amazon Parrot -->
+                    <!-- Body -->
+                    <ellipse cx="50" cy="55" rx="20" ry="28" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
+                    <!-- Head -->
+                    <circle cx="50" cy="28" r="16" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
+                    <!-- Yellow forehead -->
+                    <ellipse cx="50" cy="22" rx="10" ry="6" fill="#fbbf24"/>
+                    <!-- Beak -->
+                    <path d="M 45 28 Q 40 30 42 33 L 45 32 Z" fill="#f97316"/>
+                    <path d="M 45 32 Q 40 34 42 36 L 45 34 Z" fill="#ea580c"/>
+                    <!-- Eye -->
+                    <circle cx="54" cy="26" r="3" fill="#422006"/>
+                    <circle cx="55" cy="25" r="1" fill="white"/>
+                    <!-- Wing -->
+                    <ellipse cx="38" cy="60" rx="8" ry="18" fill="#22c55e" stroke="#16a34a" stroke-width="1" transform="rotate(-20 38 60)"/>
+                    <!-- Tail -->
+                    <ellipse cx="50" cy="80" rx="6" ry="18" fill="#22c55e" stroke="#16a34a" stroke-width="1"/>
+                    <!-- Red wing accent -->
+                    <ellipse cx="38" cy="55" rx="4" ry="8" fill="#ef4444" transform="rotate(-20 38 55)"/>
+                    <!-- Feet -->
+                    <path d="M 44 78 L 42 85 M 44 78 L 44 85 M 44 78 L 46 85" stroke="#78716c" stroke-width="1.5" fill="none"/>
+                    <path d="M 56 78 L 54 85 M 56 78 L 56 85 M 56 78 L 58 85" stroke="#78716c" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+            <div class="name">Таита Уши</div>
+            <div class="title">Репетитор английского и испанского языков</div>
+        </div>
+        
+        <div class="card-body">
+            <a href="tel:+79991234567" class="info-item">
+                <div class="icon">📱</div>
+                <div class="info-text">
+                    <div class="label">Телефон</div>
+                    <div class="value">+7 (999) 123-45-67</div>
+                </div>
+            </a>
+            
+            <div class="info-item">
+                <div class="icon">✉️</div>
+                <div class="info-text">
+                    <div class="label">Email</div>
+                    <div class="value">taita.ushi@mail.ru</div>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="icon">🎓</div>
+                <div class="info-text">
+                    <div class="label">Опыт работы</div>
+                    <div class="value">Более 8 лет</div>
+                </div>
+            </div>
+
+            <div class="pricing">
+                <div class="pricing-label">Стоимость занятия</div>
+                <div class="pricing-value">от 1500 ₽ / 60 мин</div>
+            </div>
+            
+            <div class="subjects">
+                <div class="subject-tag">English</div>
+                <div class="subject-tag">Español</div>
+                <div class="subject-tag">A1-C1</div>
+                <div class="subject-tag">Онлайн</div>
+                <div class="subject-tag">Разговорная практика</div>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">Дружелюбная атмосфера обучения</div>
+                <div class="feature-item">Современные методики и технологии</div>
+                <div class="feature-item">Интерактивные платформы и приложения</div>
+                <div class="feature-item">Индивидуальный подход к каждому</div>
+                <div class="feature-item">Подготовка к экзаменам IELTS, DELE</div>
+            </div>
+
+            <div class="examples-section">
+                <div class="section-title">📚 Примеры моих уроков</div>
+                
+                <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="example-item">
+                    <div class="example-icon">🎥</div>
+                    <div class="example-content">
+                        <div class="example-title">Английский: Present Perfect <span class="link-icon">🔗</span></div>
+                        <div class="example-desc">Видеоурок с разбором времени и практическими упражнениями</div>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=example-spanish" target="_blank" class="example-item">
+                    <div class="example-icon">🎥</div>
+                    <div class="example-content">
+                        <div class="example-title">Español: Subjuntivo <span class="link-icon">🔗</span></div>
+                        <div class="example-desc">Подробный разбор сослагательного наклонения с примерами</div>
+                    </div>
+                </a>
+
+                <a href="https://www.duolingo.com" target="_blank" class="example-item">
+                    <div class="example-icon">🎮</div>
+                    <div class="example-content">
+                        <div class="example-title">Duolingo Practice <span class="link-icon">🔗</span></div>
+                        <div class="example-desc">Игровые задания, которые я использую для домашней работы</div>
+                    </div>
+                </a>
+
+                <a href="https://www.ted.com/talks" target="_blank" class="example-item">
+                    <div class="example-icon">💡</div>
+                    <div class="example-content">
+                        <div class="example-title">TED Talks Analysis <span class="link-icon">🔗</span></div>
+                        <div class="example-desc">Разбор выступлений для продвинутого уровня</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="faq-section">
+                <div class="section-title">❓ Частые вопросы</div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Какова продолжительность урока?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Стандартный урок длится 60 минут. Также доступны занятия по 45 и 90 минут в зависимости от ваших целей и предпочтений.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Нужны ли учебные материалы?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Все необходимые материалы предоставляются бесплатно в электронном виде. Для некоторых курсов может потребоваться учебник, о чём я сообщу заранее.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Как проходят онлайн-уроки?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Занятия проводятся через Zoom или Skype с использованием интерактивной доски, презентаций и обучающих игр. Все уроки записываются для повторения.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>Можно ли отменить или перенести урок?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Да, урок можно перенести бесплатно при уведомлении минимум за 24 часа. При отмене менее чем за 24 часа урок считается проведённым.
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-section">
+                <div class="booking-title">🎯 Записаться на пробный урок</div>
+                <div class="booking-checkbox">
+                    <input type="checkbox" id="agreeCheckbox" class="checkbox-input" onchange="toggleBookingButton()">
+                    <label for="agreeCheckbox" class="checkbox-label">
+                        Я согласен(а) с условиями и готов(а) записаться
+                    </label>
+                </div>
+                <a href="tel:+79991234567" class="booking-button" id="bookingButton">
+                    Записаться сейчас
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                Нажимая на номер телефона, вы соглашаетесь с <a href="#" class="footer-link">офертой</a> и <a href="#" class="footer-link">политикой конфиденциальности</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        function toggleBookingButton() {
+            const checkbox = document.getElementById('agreeCheckbox');
+            const button = document.getElementById('bookingButton');
+            
+            if (checkbox.checked) {
+                button.classList.add('active');
+            } else {
+                button.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
